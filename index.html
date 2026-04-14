@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio E | Arquitetura</title>
+    <!-- Fontes Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Tema Claro e Elegante baseado no PDF */
+            --bg-site: #F9F8F6;     
+            --bg-card: #FFFFFF;     
+            --border-card: #EBE6E0; 
+            
+            --accent: #ce7565;      
+            --accent-hover: #b05e50;
+            
+            --text-main: #1A4358;   
+            --text-muted: #6B7A85;  
+
+            --shadow-soft: 0 12px 35px rgba(26, 67, 88, 0.08); 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-site);
+            color: var(--text-muted);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, strong {
+            color: var(--text-main);
+        }
+
+        /* Nav fixa no topo */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem;
+            background: rgba(249, 248, 246, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        nav .nav-cta {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        nav .nav-cta:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* Estrutura de Seções Base */
+        section {
+            padding: 5rem 1.5rem 3rem; 
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* 1. Hero Section */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 6rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 90%;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff !important;
+            text-decoration: none;
+            padding: 1.1rem 2.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(206, 117, 101, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        /* 2. Sobre o Escritório e Equipe */
+        .office-highlight {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            margin-bottom: 3rem;
+            text-align: justify;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .team-member {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .team-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 0.8rem;
+            border: 3px solid var(--accent);
+            padding: 3px;
+        }
+
+        .team-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+        }
+
+        .team-role {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* 3. Atuação (Portfólio) */
+        .portfolio-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .portfolio-card .card-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .portfolio-card .card-content {
+            padding: 1.8rem;
+        }
+
+        .portfolio-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* 4. Valores */
+        .values-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .value-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            padding: 1.8rem 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .value-icon {
+            background: rgba(206, 117, 101, 0.1); 
+            color: var(--accent);
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .value-text h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Auxiliares */
+        .btn-outline {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 1.1rem;
+            border: 2px solid var(--text-main);
+            color: var(--text-main);
+            background: transparent;
+            text-decoration: none;
+            border-radius: 30px;
+            margin-top: 2.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--text-main);
+            color: #fff;
+        }
+        
+        .btn-outline i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 1.5rem 3rem;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-card);
+            margin-top: 4rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--text-main);
+            font-size: 1.8rem;
+            transition: color 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação -->
+    <nav>
+        <a href="#" class="logo">Studio E.</a>
+        <a href="#contato" class="nav-cta">Orçamentos</a>
+    </nav>
+
+    <!-- 1. HERO -->
+    <section class="hero">
+        <h1>Narrativas estratégicas em <span>Arquitetura</span></h1>
+        <p>Prezamos pelo bom atendimento, bem-estar e total liberdade de escolha em cada detalhe do seu projeto.</p>
+        <a href="#contato" class="btn-primary">
+            Agendar Reunião Inicial <i class="fas fa-arrow-right"></i>
+        </a>
+    </section>
+
+    <!-- 2. SOBRE NÓS E FUNDADORAS -->
+    <section class="about">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">O nosso <span>Escritório</span></h2>
+        
+        <!-- FOTO DO ESPAÇO BONITO (Vitrine arquitetônica) -->
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Projeto de Interiores" class="office-highlight">
+        
+        <p class="about-text">Localizado em Videira/SC, somos focados em entregar soluções criativas, funcionais e afetivas. Entendemos que a arquitetura deve servir a quem habita, conectando de forma verdadeira marcas e pessoas.</p>
+
+        <!-- SEÇÃO DAS FUNDADORAS SEPARADAS -->
+        <h2 class="section-title" style="text-align: left; font-size: 1.8rem; margin-bottom: 1.5rem;">As <span>Fundadoras</span></h2>
+        <div class="team-grid">
+            
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Sócia 1" class="team-img">
+                <h4 class="team-name">Nome Sócia 1</h4>
+                <p class="team-role">Arquiteta Principal</p>
+            </div>
+            
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Sócia 2" class="team-img">
+                <h4 class="team-name">Nome Sócia 2</h4>
+                <p class="team-role">Designer de Int.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. ATUAÇÃO (Cartões Visuais) -->
+    <section class="portfolio">
+        <h2 class="section-title">Nossa <span>Atuação</span></h2>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Residencial">
+                <div class="card-content">
+                    <h3>Projetos Residenciais</h3>
+                    <p>Lares desenhados para refletir a sua essência, com espaços pensados para o momento em família e descanso.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Comercial">
+                <div class="card-content">
+                    <h3>Projetos Comerciais</h3>
+                    <p>Posicionamento de marca através do espaço físico. Ambientes que geram experiência de compra e admiração do seu público.</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="#" class="btn-outline">
+            <i class="far fa-file-pdf"></i> Baixar Portfólio Completo
+        </a>
+    </section>
+
+    <!-- 4. DIFERENCIAIS -->
+    <section class="values">
+        <h2 class="section-title">Nossos <span>Valores</span></h2>
+        
+        <div class="values-list">
+            <div class="value-item">
+                <div class="value-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                <div class="value-text">
+                    <h4>Transparência 100%</h4>
+                    <p>Não aceitamos "Reserva Técnica" de fornecedores. Nós revertemos os descontos diretamente para o cliente.</p>
+                </div>
+            </div>
+
+            <div class="value-item">
+                <div class="value-icon"><i class="fas fa-child"></i></div>
+                <div class="value-text">
+                    <h4>Estrutura para Família</h4>
+                    <p>Nosso espaço foi projetado para acolher. Contamos com recepção, área de projetos e brinquedoteca exclusiva.</p>
+                </div>
+            </div>
+            
+            <div class="value-item">
+                <div class="value-icon"><i class="fas fa-video"></i></div>
+                <div class="value-text">
+                    <h4>Processo Estruturado</h4>
+                    <p>Atendimento presencial ou online com hora marcada. Reuniões pensadas para ler suas necessidades à risca.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contato">
+        <h2 class="section-title">Inicie seu <span>Projeto</span></h2>
+        <p style="margin-bottom: 2rem;">Clique no botão abaixo para falarmos no WhatsApp e darmos o primeiro passo na sua nova narrativa arquitetônica.</p>
+        
+        <a href="#" class="btn-primary" style="justify-content: center; width: 100%;">
+            <i class="fab fa-whatsapp" style="font-size: 1.3rem;"></i> Falar com um Arquiteto
+        </a>
+
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="far fa-envelope"></i></a>
+        </div>
+        
+        <p style="font-size: 0.85rem; margin-top: 3rem; opacity: 0.7;">
+            Rua Benjamin Grazziotin, 46, Sala 102<br>
+            Alvorada, Videira/SC<br><br>
+            © 2024 Studio E. Arquitetura.
+        </p>
+    </footer>
+
+</body>
+</html>
